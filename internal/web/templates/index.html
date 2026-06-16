@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>лаба 6</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="page">
+    <header>
+        <h1>Лабораторная 6</h1>
+    </header>
+
+    <section class="card">
+        <h2>1. Уравнение</h2>
+        <div class="grid">
+            <label>Дифференциальное уравнение y′ = f(x, y)
+                <select id="eqSelect"></select>
+            </label>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>2. Исходные данные</h2>
+        <div class="grid">
+            <label>x₀ (начало интервала)
+                <input type="text" id="x0Input" value="0">
+            </label>
+            <label>y₀ = y(x₀)
+                <input type="text" id="y0Input" value="0.5">
+            </label>
+            <label>xₙ (конец интервала)
+                <input type="text" id="xnInput" value="1">
+            </label>
+            <label>Шаг h
+                <input type="text" id="hInput" value="0.1">
+            </label>
+            <label>Точность ε
+                <input type="text" id="epsInput" value="0.0001">
+            </label>
+        </div>
+
+        <fieldset class="methods">
+            <legend>Методы</legend>
+            <label><input type="checkbox" data-method="euler" checked> Метод Эйлера</label>
+            <label><input type="checkbox" data-method="rk4" checked> Метод Рунге-Кутты 4-го порядка</label>
+            <label><input type="checkbox" data-method="milne" checked> Метод Милна</label>
+        </fieldset>
+
+        <div class="button-row">
+            <button type="button" id="computeBtn" class="primary">Решить</button>
+        </div>
+        <div id="errorBox" class="error" hidden></div>
+        <div id="warningBox" class="warning" hidden></div>
+    </section>
+
+    <section class="card" id="resultsCard" hidden>
+        <h2>3. Результаты</h2>
+        <div class="meta" id="resultsMeta"></div>
+
+        <h3>Оценка точности</h3>
+        <table class="results-table" id="accuracyTable">
+            <thead><tr><th>Метод</th><th>Тип</th><th>Оценка точности</th></tr></thead>
+            <tbody></tbody>
+        </table>
+
+        <h3>Таблицы приближённого решения</h3>
+        <div id="tablesWrap"></div>
+
+        <h3>График</h3>
+        <div class="chart-wrap">
+            <canvas id="chart"></canvas>
+        </div>
+    </section>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
